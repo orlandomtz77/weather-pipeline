@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: weather
+    schema: public
+    tables:
+      - name: weather_facts
+models:
+  - name: stg_weather
+
+    columns:
+      - name: time
+        tests:
+          - not_null
+  - name: fct_weather
+    columns:
+      - name: feels_like
+        tests:
+          - not_null
+  - name: rpt_weather
